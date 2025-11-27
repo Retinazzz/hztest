@@ -1,0 +1,12 @@
+stages:
+  - codestyle
+
+codestyle-check:
+  stage: codestyle
+  image: mcr.microsoft.com/dotnet/sdk:8.0
+  script:
+    - dotnet tool install csharpier -g
+    - export PATH="$PATH:/root/.dotnet/tools"
+    - dotnet csharpier . --check
+  rules:
+    - if: '$CI_MERGE_REQUEST_IID'
