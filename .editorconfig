@@ -1,9 +1,9 @@
 root = true
 
-[*.cs]
 ########################
-# Базовое форматирование
+# Общие правила для всех файлов
 ########################
+[*]
 charset = utf-8
 end_of_line = lf
 indent_style = space
@@ -11,136 +11,171 @@ indent_size = 4
 insert_final_newline = true
 trim_trailing_whitespace = true
 
-# Скобки всегда с новой строки
+########################
+# C#-код
+########################
+[*.cs]
+########################
+# Форматирование и скобки
+########################
 csharp_new_line_before_open_brace = all
 
-# Отступы, кейсы
 csharp_indent_case_contents = true
 csharp_indent_switch_labels = true
 
-# System-секции сверху
-dotnet_sort_system_directives_first = true
+########################
+# Пробелы
+########################
+# if (x == 1)
+csharp_space_after_keywords_in_control_flow_statements = true
 
-#########################################
-# Нейминг: стили (PascalCase / camelCase)
-#########################################
+# a + b, a == b
+csharp_space_around_binary_operators = before_and_after
 
-# PascalCase (классы, свойства, методы, public/protected поля, enum’ы)
+# DoSomething(123)
+csharp_space_between_method_call_parentheses = false
+
+# Foo(x, y)
+csharp_space_after_comma = true
+
+# arr[index]
+csharp_space_before_open_square_brackets = false
+
+########################
+# Новые строки
+########################
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
+
+########################
+# Запрет лишнего this.
+########################
+dotnet_diagnostic.IDE0003.severity = error
+dotnet_diagnostic.IDE0009.severity = error
+
+########################
+# Стили имен
+########################
+
+# PascalCase
 dotnet_naming_style.pascal_case.capitalization = pascal_case
 
-# camelCase с префиксом _ (private поля)
+# _camelCase
 dotnet_naming_style.camel_with_underscore.capitalization = camel_case
 dotnet_naming_style.camel_with_underscore.required_prefix = _
 
-# UPPER_CASE с подчёркиванием (константы)
+# UPPER_CASE_WITH_UNDERSCORE
 dotnet_naming_style.upper_case_with_underscore.capitalization = all_upper
 dotnet_naming_style.upper_case_with_underscore.word_separator = _
 
-# PascalCase с префиксом On (события)
+# On + PascalCase (события)
 dotnet_naming_style.pascal_with_on_prefix.capitalization = pascal_case
 dotnet_naming_style.pascal_with_on_prefix.required_prefix = On
 
-# PascalCase с префиксом I (интерфейсы)
+# I + PascalCase (интерфейсы)
 dotnet_naming_style.interface_with_i_prefix.capitalization = pascal_case
 dotnet_naming_style.interface_with_i_prefix.required_prefix = I
 
-#############################
-# Нейминг: какие символы что
-#############################
 
-# private поля: _camelCase
-dotnet_naming_symbols.private_fields.applicable_kinds = field
-dotnet_naming_symbols.private_fields.applicable_accessibilities = private
-dotnet_naming_symbols.private_fields.required_modifiers =
+########################
+# Группы символов
+########################
 
-# public/internal/protected поля: PascalCase
-dotnet_naming_symbols.public_protected_fields.applicable_kinds = field
-dotnet_naming_symbols.public_protected_fields.applicable_accessibilities = public, protected, internal
-dotnet_naming_symbols.public_protected_fields.required_modifiers =
+# private + protected поля → _camelCase
+dotnet_naming_symbols.private_and_protected_fields.applicable_kinds = field
+dotnet_naming_symbols.private_and_protected_fields.applicable_accessibilities = private, protected
+dotnet_naming_symbols.private_and_protected_fields.required_modifiers =
 
-# const поля: UPPER_CASE
+# public + internal поля → PascalCase
+dotnet_naming_symbols.public_internal_fields.applicable_kinds = field
+dotnet_naming_symbols.public_internal_fields.applicable_accessibilities = public, internal
+dotnet_naming_symbols.public_internal_fields.required_modifiers =
+
+# const поля → UPPER_CASE
 dotnet_naming_symbols.const_fields.applicable_kinds = field
 dotnet_naming_symbols.const_fields.required_modifiers = const
 
-# Свойства: PascalCase (любая область видимости)
+# Свойства
 dotnet_naming_symbols.properties.applicable_kinds = property
 
-# Методы: PascalCase
+# Методы
 dotnet_naming_symbols.methods.applicable_kinds = method
 
-# События: PascalCase с On
+# События
 dotnet_naming_symbols.events.applicable_kinds = event
 
-# Enum типы: PascalCase
+# Enum-типы
 dotnet_naming_symbols.enums.applicable_kinds = enum
 
-# Enum значения: PascalCase
+# Enum-значения
 dotnet_naming_symbols.enum_members.applicable_kinds = enum_member
 
-# Классы и структуры: PascalCase
+# Классы и структуры
 dotnet_naming_symbols.classes_and_structs.applicable_kinds = class, struct
 
-# Интерфейсы: I + PascalCase
+# Интерфейсы
 dotnet_naming_symbols.interfaces.applicable_kinds = interface
 
-# Пространства имён: PascalCase
+# Пространства имён
 dotnet_naming_symbols.namespaces.applicable_kinds = namespace
 
-#############################
-# Нейминг: правила
-#############################
 
-# private поля → _camelCase
-dotnet_naming_rule.private_fields_should_be_camel_with_underscore.symbols = private_fields
-dotnet_naming_rule.private_fields_should_be_camel_with_underscore.style = camel_with_underscore
-dotnet_naming_rule.private_fields_should_be_camel_with_underscore.severity = warning
+########################
+# Правила именования (критичные и мягкие)
+########################
 
-# public/protected/internal поля → PascalCase
-dotnet_naming_rule.public_protected_fields_should_be_pascal.symbols = public_protected_fields
-dotnet_naming_rule.public_protected_fields_should_be_pascal.style = pascal_case
-dotnet_naming_rule.public_protected_fields_should_be_pascal.severity = warning
+# private + protected поля → _camelCase (КРИТИЧНО)
+dotnet_naming_rule.private_protected_fields_should_be_camel_with_underscore.symbols = private_and_protected_fields
+dotnet_naming_rule.private_protected_fields_should_be_camel_with_underscore.style = camel_with_underscore
+dotnet_naming_rule.private_protected_fields_should_be_camel_with_underscore.severity = error
 
-# const поля → UPPER_CASE
+# public + internal поля → PascalCase (КРИТИЧНО)
+dotnet_naming_rule.public_internal_fields_should_be_pascal.symbols = public_internal_fields
+dotnet_naming_rule.public_internal_fields_should_be_pascal.style = pascal_case
+dotnet_naming_rule.public_internal_fields_should_be_pascal.severity = error
+
+# const поля → UPPER_CASE (КРИТИЧНО, если хочешь именно так)
 dotnet_naming_rule.const_fields_should_be_upper.symbols = const_fields
 dotnet_naming_rule.const_fields_should_be_upper.style = upper_case_with_underscore
-dotnet_naming_rule.const_fields_should_be_upper.severity = warning
+dotnet_naming_rule.const_fields_should_be_upper.severity = error
 
-# Свойства → PascalCase
+# Свойства → PascalCase (КРИТИЧНО)
 dotnet_naming_rule.properties_should_be_pascal.symbols = properties
 dotnet_naming_rule.properties_should_be_pascal.style = pascal_case
-dotnet_naming_rule.properties_should_be_pascal.severity = warning
+dotnet_naming_rule.properties_should_be_pascal.severity = error
 
-# Методы → PascalCase
+# Методы → PascalCase (КРИТИЧНО)
 dotnet_naming_rule.methods_should_be_pascal.symbols = methods
 dotnet_naming_rule.methods_should_be_pascal.style = pascal_case
-dotnet_naming_rule.methods_should_be_pascal.severity = warning
+dotnet_naming_rule.methods_should_be_pascal.severity = error
 
-# События → On + PascalCase
-dotnet_naming_rule.events_should_be_on_pascal.symbols = events
-dotnet_naming_rule.events_should_be_on_pascal.style = pascal_with_on_prefix
-dotnet_naming_rule.events_should_be_on_pascal.severity = warning
-
-# Enum-типы → PascalCase
-dotnet_naming_rule.enums_should_be_pascal.symbols = enums
-dotnet_naming_rule.enums_should_be_pascal.style = pascal_case
-dotnet_naming_rule.enums_should_be_pascal.severity = warning
-
-# Enum-значения → PascalCase
-dotnet_naming_rule.enum_members_should_be_pascal.symbols = enum_members
-dotnet_naming_rule.enum_members_should_be_pascal.style = pascal_case
-dotnet_naming_rule.enum_members_should_be_pascal.severity = warning
-
-# Классы/структуры → PascalCase
+# Классы и структуры → PascalCase (КРИТИЧНО)
 dotnet_naming_rule.classes_and_structs_should_be_pascal.symbols = classes_and_structs
 dotnet_naming_rule.classes_and_structs_should_be_pascal.style = pascal_case
-dotnet_naming_rule.classes_and_structs_should_be_pascal.severity = warning
+dotnet_naming_rule.classes_and_structs_should_be_pascal.severity = error
 
-# Интерфейсы → I + PascalCase
+# Интерфейсы → I + PascalCase (КРИТИЧНО)
 dotnet_naming_rule.interfaces_should_be_ipascal.symbols = interfaces
 dotnet_naming_rule.interfaces_should_be_ipascal.style = interface_with_i_prefix
-dotnet_naming_rule.interfaces_should_be_ipascal.severity = warning
+dotnet_naming_rule.interfaces_should_be_ipascal.severity = error
 
-# Пространства имён → PascalCase
+# Enum-типы → PascalCase (КРИТИЧНО)
+dotnet_naming_rule.enums_should_be_pascal.symbols = enums
+dotnet_naming_rule.enums_should_be_pascal.style = pascal_case
+dotnet_naming_rule.enums_should_be_pascal.severity = error
+
+# Enum-значения → PascalCase (КРИТИЧНО)
+dotnet_naming_rule.enum_members_should_be_pascal.symbols = enum_members
+dotnet_naming_rule.enum_members_should_be_pascal.style = pascal_case
+dotnet_naming_rule.enum_members_should_be_pascal.severity = error
+
+# Пространства имён → PascalCase (МЯГКО)
 dotnet_naming_rule.namespaces_should_be_pascal.symbols = namespaces
 dotnet_naming_rule.namespaces_should_be_pascal.style = pascal_case
 dotnet_naming_rule.namespaces_should_be_pascal.severity = suggestion
+
+# События → On + PascalCase (МЯГКО)
+dotnet_naming_rule.events_should_be_on_pascal.symbols = events
+dotnet_naming_rule.events_should_be_on_pascal.style = pascal_with_on_prefix
+dotnet_naming_rule.events_should_be_on_pascal.severity = suggestion

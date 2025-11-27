@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <!-- Включаем встроенные .NET анализаторы для всех проектов -->
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisMode>AllEnabledByDefault</AnalysisMode>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+
+    <!-- Любой warning (в т.ч. по неймингу) считаем ошибкой -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+</Project>

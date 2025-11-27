@@ -14,3 +14,25 @@ codestyle-check:
     - csharpier check .
   rules:
     - if: '$CI_MERGE_REQUEST_IID'
+
+roslyn-analysis:
+  stage: codestyle
+  image: mcr.microsoft.com/dotnet/sdk:8.0
+  variables:
+    DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+    DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "true"
+  script:
+    - echo "Running Roslyn analyzers..."
+    # Если есть .sln — собираем все решения
+    - |
+      set -e
+      solution_count=$(find . -name '*.sln' | wc -l)
+      if [ "$solution_count" -gt 0 ]; then
+        echo "Found $solution_count solution file(s). Building all of them..."
+        find . -name '*.sln' -print0 | xargs -0 -n1 -I{} dotnet build "{}" --no-restore
+      else
+        echo "No .sln found, building all .csproj files..."
+        find . -name '*.csproj' -print0 | xargs -0 -n1 -I{} dotnet build "{}" --no-restore
+      fi
+  rules:
+    - if: '$CI_MERGE_REQUEST_IID'
