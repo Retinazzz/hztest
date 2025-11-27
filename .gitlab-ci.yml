@@ -7,6 +7,7 @@ codestyle-check:
   script:
     - dotnet tool install csharpier -g
     - export PATH="$PATH:/root/.dotnet/tools"
-    - dotnet csharpier . --check
+    # Показываем diff — обратная связь в CI
+    - dotnet csharpier . --check --diff
   rules:
     - if: '$CI_MERGE_REQUEST_IID'
