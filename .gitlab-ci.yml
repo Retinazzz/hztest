@@ -4,10 +4,13 @@ stages:
 codestyle-check:
   stage: codestyle
   image: mcr.microsoft.com/dotnet/sdk:8.0
+  variables:
+    DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+    DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "true"
   script:
-    - dotnet tool install csharpier -g
+    - dotnet tool install --global csharpier || dotnet tool update --global csharpier
     - export PATH="$PATH:/root/.dotnet/tools"
-    # Показываем diff — обратная связь в CI
-    - dotnet csharpier . --check --diff
+    - csharpier --version
+    - csharpier check .
   rules:
     - if: '$CI_MERGE_REQUEST_IID'
