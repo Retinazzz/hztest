@@ -1,6 +1,41 @@
 stages:
   - codestyle
 
+format-check:
+  stage: codestyle
+  image: mcr.microsoft.com/dotnet/sdk:8.0
+  variables:
+    DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+    DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "true"
+  script:
+    - printf "\033[34m[format-check] Running CSharpier formatting...\033[0m\n"
+    - |
+      set -e
+
+      summarize_errors () {
+        if [ -f csharpier.log ]; then
+          echo ""
+          echo "###############################################"
+          echo "=== Вывод по ошибкам форматирования ==="
+          echo "###############################################"
+          # Печатаем блоки от 'Error ... Was not formatted.' до пустой строки
+          sed -n '/^Error .* - Was not formatted\./,/^$/p' csharpier.log
+          echo "###############################################"
+        fi
+      }
+
+      # Устанавливаем CSharpier
+      dotnet tool install --global csharpier || dotnet tool update --global csharpier
+      export PATH="$PATH:/root/.dotnet/tools"
+
+      # Запуск CSharpier и логирование
+      if ! csharpier check . |& tee csharpier.log; then
+        summarize_errors
+        exit 1
+      fi
+  rules:
+    - if: '$CI_MERGE_REQUEST_IID'
+
 codestyle-check:
   stage: codestyle
   image: mcr.microsoft.com/dotnet/sdk:8.0
@@ -8,31 +43,45 @@ codestyle-check:
     DOTNET_CLI_TELEMETRY_OPTOUT: "true"
     DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "true"
   script:
-    - dotnet tool install --global csharpier || dotnet tool update --global csharpier
-    - export PATH="$PATH:/root/.dotnet/tools"
-    - csharpier --version
-    - csharpier check .
-  rules:
-    - if: '$CI_MERGE_REQUEST_IID'
-
-roslyn-analysis:
-  stage: codestyle
-  image: mcr.microsoft.com/dotnet/sdk:8.0
-  variables:
-    DOTNET_CLI_TELEMETRY_OPTOUT: "true"
-    DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "true"
-  script:
-    - echo "Running Roslyn analyzers..."
-    # Если есть .sln — собираем все решения
+    - printf "\033[34m[codestyle-check] Running Roslyn analyzers...\033[0m\n"
     - |
       set -e
+
+      summarize_errors () {
+        if [ -f build.log ]; then
+          echo ""
+          echo "###############################################"
+          printf "\033[31m=== Вывод по ошибкам кодстайла ===\033[0m\n"
+          # Только ошибки SA/IDE — это твой кодстайл
+          grep -E "error (SA|IDE)[0-9]{4}" build.log || echo "No SA/IDE errors found in log."
+          echo "###############################################"
+        fi
+      }
+
+      build_target () {
+        target="$1"
+        echo "[codestyle-check] Restoring $target"
+        dotnet restore "$target"
+        echo "[codestyle-check] Building  $target"
+        # Лог билда в файл и в stdout; при ошибке сразу summary
+        if ! dotnet build "$target" |& tee build.log; then
+          summarize_errors
+          exit 1
+        fi
+      }
+
       solution_count=$(find . -name '*.sln' | wc -l)
+
       if [ "$solution_count" -gt 0 ]; then
-        echo "Found $solution_count solution file(s). Building all of them..."
-        find . -name '*.sln' -print0 | xargs -0 -n1 -I{} dotnet build "{}" --no-restore
+        echo "[codestyle-check] Found $solution_count solution file(s). Building all of them..."
+        find . -name '*.sln' -print0 | while IFS= read -r -d '' sln; do
+          build_target "$sln"
+        done
       else
-        echo "No .sln found, building all .csproj files..."
-        find . -name '*.csproj' -print0 | xargs -0 -n1 -I{} dotnet build "{}" --no-restore
+        echo "[codestyle-check] No .sln found, building all .csproj files..."
+        find . -name '*.csproj' -print0 | while IFS= read -r -d '' proj; do
+          build_target "$proj"
+        done
       fi
   rules:
     - if: '$CI_MERGE_REQUEST_IID'
