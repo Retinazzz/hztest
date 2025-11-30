@@ -1,5 +1,57 @@
 stages:
+  - sync
   - codestyle
+
+variables:
+  MENTOR_CONFIG_REPO: "$CI_SERVER_URL/unity-mentorship/templates/student-template-csharp.git"
+
+sync-mentor-config:
+  stage: sync
+  image: alpine:3.20
+  before_script:
+    - apk add --no-cache git
+  script:
+    - echo "[sync] Cloning mentor config from $MENTOR_CONFIG_REPO"
+    - git clone --depth 1 "$MENTOR_CONFIG_REPO" mentor-template
+
+      # Копируем только конфиги, а не весь проект
+    - cp mentor-template/.editorconfig .
+    - cp mentor-template/Directory.Build.props .
+    - cp mentor-template/.csharpierignore . || echo "No .csharpierignore in template, skipping."
+    - rm -rf mentor-template
+
+      # Проверяем: есть ли изменения после копирования
+    - |
+      if git diff --quiet; then
+        echo "[sync] No changes from template."
+        exit 0
+      fi
+
+      # Создаём ветку для синка
+    - BRANCH="mentor-sync-$(date +%Y%m%d-%H%M%S)"
+    - git checkout -b "$BRANCH"
+
+      # Автор коммита
+    - git config user.email "ci@unity-mentor.ru"
+    - git config user.name "MentorSyncBot"
+
+      # Коммитим только конфиги
+    - git add .editorconfig Directory.Build.props .csharpierignore || true
+    - git commit -m "Sync mentor config from template"
+
+      # Пушим ветку обратно в репозиторий ученика
+    - >
+      git push -u
+      "https://gitlab-ci-token:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
+      "$BRANCH"
+
+  rules:
+    # Не запускать сам на себе (на ветках синка)
+    - if: '$CI_COMMIT_BRANCH =~ /^mentor-sync-/'
+      when: never
+    # Запускать руками с main (или по твоему вкусу)
+    - if: '$CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      when: always
 
 format-check:
   stage: codestyle
