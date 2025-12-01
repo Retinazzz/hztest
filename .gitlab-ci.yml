@@ -15,15 +15,14 @@ sync-mentor-config:
     - git clone --depth 1 "$MENTOR_CONFIG_REPO" mentor-template
 
       # Лолочка в шоколаде
-      # Тест коммент
-      # Копируем только конфиги, а не весь проект
+      # Копируем конфиги + пайплайн
     - cp mentor-template/.editorconfig .
     - cp mentor-template/Directory.Build.props .
     - cp mentor-template/.csharpierignore . || echo "No .csharpierignore in template, skipping."
     - cp mentor-template/.gitlab-ci.yml . || echo "No .gitlab-ci.yml in template, skipping."
     - rm -rf mentor-template
 
-      # Проверяем: есть ли изменения после копирования
+      # Проверяем: есть ли вообще изменения в рабочем дереве
     - |
       if git diff --quiet; then
         echo "[sync] No changes from template."
@@ -38,21 +37,28 @@ sync-mentor-config:
     - git config user.email "ci@unity-mentor.ru"
     - git config user.name "MentorSyncBot"
 
-      # Коммитим только конфиги
+      # Стадируем только нужные файлы
     - git add .editorconfig Directory.Build.props .csharpierignore .gitlab-ci.yml || true
+
+      # Если после git add всё ещё нет staged-изменений — выходим мягко
+    - |
+      if git diff --cached --quiet; then
+        echo "[sync] Nothing to commit after staging changes."
+        exit 0
+      fi
+
+      # Делаем коммит
     - git commit -m "Sync mentor config from template"
 
       # Пушим ветку обратно в репозиторий ученика
     - >
       git push -u
-      "https://gitlab-ci-token:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
+      "http://gitlab-ci-token:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
       "$BRANCH"
 
   rules:
-    # Не запускать сам на себе (на ветках синка)
     - if: '$CI_COMMIT_BRANCH =~ /^mentor-sync-/'
       when: never
-    # Запускать руками с main (или по твоему вкусу)
     - if: '$CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
       when: always
 
