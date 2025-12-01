@@ -39,7 +39,7 @@ sync-mentor-config:
     - git config user.name "MentorSyncBot"
 
       # Коммитим только конфиги
-    - git add .editorconfig Directory.Build.props .csharpierignore || true
+    - git add .editorconfig Directory.Build.props .csharpierignore .gitlab-ci.yml || true
     - git commit -m "Sync mentor config from template"
 
       # Пушим ветку обратно в репозиторий ученика
