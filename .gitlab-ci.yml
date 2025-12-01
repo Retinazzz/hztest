@@ -14,6 +14,7 @@ sync-mentor-config:
     - echo "[sync] Cloning mentor config from $MENTOR_CONFIG_REPO"
     - git clone --depth 1 "$MENTOR_CONFIG_REPO" mentor-template
 
+      # Лолочка в шоколаде
       # Тест коммент
       # Копируем только конфиги, а не весь проект
     - cp mentor-template/.editorconfig .
