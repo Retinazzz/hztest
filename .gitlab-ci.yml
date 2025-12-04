@@ -53,7 +53,7 @@ sync-mentor-config:
       # 🔑 Пушим через токен: любой username + токен как пароль
     - >
       git push -u
-      "http://sync-bot:${MENTOR_SYNC_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
+      "https://sync-bot:${MENTOR_SYNC_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
       "$BRANCH"
 
       # 🔁 Создаём MR из BRANCH в $CI_DEFAULT_BRANCH, если его ещё нет
