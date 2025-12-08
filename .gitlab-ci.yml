@@ -3,7 +3,7 @@ stages:
   - codestyle
 
 variables:
-  MENTOR_CONFIG_REPO: "$CI_SERVER_URL/unity-mentorship/templates/student-template-csharp.git"
+  MENTOR_CONFIG_REPO: "$CI_SERVER_URL/unity-mentorship/templates/student-template-unity.git"
 
 sync-mentor-config:
   stage: sync
