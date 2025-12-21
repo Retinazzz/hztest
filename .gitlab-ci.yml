@@ -20,6 +20,7 @@ sync-mentor-config:
     - cp mentor-template/Directory.Build.props .
     - cp mentor-template/.csharpierignore . || echo "No .csharpierignore in template, skipping."
     - cp mentor-template/.gitlab-ci.yml . || echo "No .gitlab-ci.yml in template, skipping."
+    - cp mentor-template/.gitattributes . || echo "No .gitattributes in template, skipping."
     - rm -rf mentor-template
 
       # Если изменений нет — выходим
