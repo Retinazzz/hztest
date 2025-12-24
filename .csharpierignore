@@ -1,5 +1,8 @@
-# Игнорировать всё
-**
+# .csharpierignore (repository root)
 
-# Разрешить проверку всех C# файлов
-!**/Assets/Scripts/**/*.cs
+# Ignore all C# files by default
+**/*.cs
+
+# But always include .cs files under any "Scripts" directory (anywhere)
+!**/Scripts/
+!**/Scripts/**/*.cs
