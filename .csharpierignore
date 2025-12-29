@@ -1,8 +1,13 @@
-# .csharpierignore (repository root)
+# .csharpierignore (репозиторный корень)
 
-# Ignore all C# files by default
+# 1) Явно игнорировать XML/props/targets, чтобы CSharpier не трогал их
+**/*.props
+**/*.targets
+**/*.xml
+
+# 2) Игнорировать все C# файлы по умолчанию
 **/*.cs
 
-# But always include .cs files under any "Scripts" directory (anywhere)
-!**/Scripts/
-!**/Scripts/**/*.cs
+# 3) Разрешить (unignore) директории Logic и C# файлы внутри них
+!**/Logic/
+!**/Logic/**/*.cs
