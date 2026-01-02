@@ -13,9 +13,6 @@ trim_trailing_whitespace = true
 ########################
 [*.cs]
 
-# Правильный порядок членов класса
-dotnet_diagnostic.SA1202.severity = error
-
 ########################
 # Настройка StyleCop (SA****)
 ########################
@@ -33,6 +30,8 @@ dotnet_diagnostic.SA1649.severity = error
 
 
 # === ВЫКЛЮЧЕННЫЕ (мешают обучению) ===
+
+dotnet_diagnostic.SA1028.severity = none
 
 # SA0001: XML comment analysis disabled
 dotnet_diagnostic.SA0001.severity = none
