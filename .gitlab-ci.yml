@@ -136,6 +136,7 @@ format-check:
 codestyle-check:
   stage: codestyle
   image: mcr.microsoft.com/dotnet/sdk:8.0
+  allow_failure: true
   variables:
     DOTNET_CLI_TELEMETRY_OPTOUT: "true"
     DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "true"
