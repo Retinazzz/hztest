@@ -19,15 +19,16 @@ trim_trailing_whitespace = true
 
 # === КРИТИЧНЫЕ (ломают билд) ===
 
-# SA1202: 'public' members should come before 'private' members
-dotnet_diagnostic.SA1202.severity = error
-
 # SA1400: Element should declare an access modifier
 dotnet_diagnostic.SA1400.severity = error
 
 # SA1649: File name should match first type name
 dotnet_diagnostic.SA1649.severity = error
 
+# === Warnings
+
+# SA1202: 'public' members should come before 'private' members
+dotnet_diagnostic.SA1202.severity = warning
 
 # === ВЫКЛЮЧЕННЫЕ (мешают обучению) ===
 
