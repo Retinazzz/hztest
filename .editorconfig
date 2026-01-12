@@ -25,12 +25,10 @@ dotnet_diagnostic.SA1400.severity = error
 # SA1649: File name should match first type name
 dotnet_diagnostic.SA1649.severity = error
 
-# === Warnings
+# === ВЫКЛЮЧЕННЫЕ (мешают обучению) ===
 
 # SA1202: 'public' members should come before 'private' members
-dotnet_diagnostic.SA1202.severity = warning
-
-# === ВЫКЛЮЧЕННЫЕ (мешают обучению) ===
+dotnet_diagnostic.SA1202.severity = none
 
 dotnet_diagnostic.SA1028.severity = none
 
