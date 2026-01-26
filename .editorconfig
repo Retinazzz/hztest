@@ -27,6 +27,8 @@ dotnet_diagnostic.SA1649.severity = error
 
 # === ВЫКЛЮЧЕННЫЕ (мешают обучению) ===
 
+dotnet_diagnostic.SA1134.severity = none
+
 # SA1202: 'public' members should come before 'private' members
 dotnet_diagnostic.SA1202.severity = none
 
