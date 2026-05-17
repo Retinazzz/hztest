@@ -4,9 +4,11 @@ using UnityEngine;
 public class Counter : MonoBehaviour
 {
     private const KeyCode LEFT_MOUSE_CLICK = KeyCode.Mouse0;
+
     [SerializeField] private float _timer = 0.5f;
+
     private int _count = 0;
-    private bool _isCounterActive = false;    
+    private bool _isCounterActive = false;
 
     private void Update()
     {
@@ -22,6 +24,7 @@ public class Counter : MonoBehaviour
         while (_isCounterActive == true)
         {
             yield return new WaitForSeconds(_timer);
+            
             _count++;
             Debug.Log("Count = " + _count);
         }
