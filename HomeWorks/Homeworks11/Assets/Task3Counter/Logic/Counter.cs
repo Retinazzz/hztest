@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class Counter : MonoBehaviour
 {
-    private const KeyCode LEFT_MOUSE_CLICK = KeyCode.Mouse0;
+    private const KeyCode SWITCH_COUNTER_ACTIVATION = KeyCode.Mouse0;
 
     [SerializeField] private float _timer = 0.5f;
 
@@ -12,7 +12,7 @@ public class Counter : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(LEFT_MOUSE_CLICK))
+        if (Input.GetKeyDown(SWITCH_COUNTER_ACTIVATION))
         {
             Debug.Log("LeftMouseClicked!!");
             SwitchCounterActivation();
