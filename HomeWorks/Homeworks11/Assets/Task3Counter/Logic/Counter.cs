@@ -3,20 +3,21 @@ using UnityEngine;
 
 public class Counter : MonoBehaviour
 {
+    private const KeyCode LEFT_MOUSE_CLICK = KeyCode.Mouse0;
     [SerializeField] private float _timer = 0.5f;
     private int _count = 0;
     private bool _isCounterActive = false;    
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Mouse0))
+        if (Input.GetKeyDown(LEFT_MOUSE_CLICK))
         {
             Debug.Log("LeftMouseClicked!!");
             SwitchCounterActivation();
         }
     }
 
-    private IEnumerator PeriodicCount()
+    private IEnumerator Count()
     {
         while (_isCounterActive == true)
         {
@@ -29,6 +30,6 @@ public class Counter : MonoBehaviour
     private void SwitchCounterActivation()
     {
         _isCounterActive = !_isCounterActive;
-        StartCoroutine(PeriodicCount());
+        StartCoroutine(Count());
     }
 }
