@@ -331,8 +331,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _target: {x: 2.5, y: 0, z: -3.6}
-  _enemy: {fileID: 3476113689169753031, guid: 1b7a5c33d4880c146b7083f6e3dbf93e, type: 3}
   _spawnInterval: 3
+  _spawnerPos: {fileID: 1364848450}
   _enemyPool:
     _prefab: {fileID: 3476113689169753031, guid: 1b7a5c33d4880c146b7083f6e3dbf93e, type: 3}
 --- !u!4 &1364848450
@@ -380,8 +380,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _target: {x: 0.5, y: 3, z: 4}
-  _enemy: {fileID: 3476113689169753031, guid: 1b7a5c33d4880c146b7083f6e3dbf93e, type: 3}
   _spawnInterval: 2
+  _spawnerPos: {fileID: 2122027950}
   _enemyPool:
     _prefab: {fileID: 3476113689169753031, guid: 1b7a5c33d4880c146b7083f6e3dbf93e, type: 3}
 --- !u!4 &2122027950
