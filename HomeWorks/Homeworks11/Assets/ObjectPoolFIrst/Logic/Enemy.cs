@@ -8,15 +8,15 @@ public class Enemy : MonoBehaviour
 
     private Action<Enemy> _returnToPool;
 
-    public Vector3 Target { get; private set; }    
+    public Transform Target { get; private set; }    
 
     public IEnumerator MoveToTarget()
     {
-        while (transform.position != Target)
+        while (transform.position != Target.position)
         {
-            transform.position = Vector3.MoveTowards(transform.position, Target, _speed * Time.deltaTime);
+            transform.position = Vector3.MoveTowards(transform.position, Target.position, _speed * Time.deltaTime);
             
-            if (transform.position == Target)
+            if (transform.position == Target.position)
             {
                 Return();
             }
@@ -25,7 +25,7 @@ public class Enemy : MonoBehaviour
         }        
     }
 
-    public void SetTarget(Vector3 target)
+    public void SetTarget(Transform target)
     {
         Target = target;
     }

@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class Spawner : MonoBehaviour
 {
-    [SerializeField] private Vector3 _target;    
+    [SerializeField] private Transform _target;    
     [SerializeField] private float _spawnInterval = 3f;
     [SerializeField] private Transform _spawnerPos;
     [SerializeField] private PoolObject _enemyPool;
