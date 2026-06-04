@@ -6,8 +6,11 @@ using Random = UnityEngine.Random;
 public class Cube : MonoBehaviour
 {
     [SerializeField] private Renderer _renderer;
-    [SerializeField] private float _timeToLive = 2f;
+    [SerializeField] private float _defaultTimeToLive = 2f;
+    [SerializeField] private float _minAddedSeconds = 0f;
+    [SerializeField] private float _maxAddedSeconds = 3f;
 
+    private float _timeToLive = 0f;
     private int _collisionEntersCount = 0;
 
     private Action<Cube> _returnToPool;
@@ -22,14 +25,26 @@ public class Cube : MonoBehaviour
         }
     }
 
+    private void OnDisable()
+    {
+        _timeToLive = _defaultTimeToLive;
+        _collisionEntersCount = 0;
+        ResetColor();
+    }
+
     private void SwitchColor()
     {       
         _renderer.material.color = Color.red;        
     }
 
+    private void ResetColor()
+    {
+        _renderer.material.color = Color.blue;
+    }
+
     private IEnumerator DyeByTimer()
     {
-        _timeToLive += Random.Range(0f, 3f);        
+        _timeToLive = _defaultTimeToLive + Random.Range(_minAddedSeconds, _maxAddedSeconds);        
 
         yield return new WaitForSeconds(_timeToLive);
 
@@ -45,5 +60,5 @@ public class Cube : MonoBehaviour
     {        
         _returnToPool(this);
         StopCoroutine(DyeByTimer());
-    }
+    }    
 }
