@@ -15,22 +15,28 @@ public class Cube : MonoBehaviour
 
     private Action<Cube> _returnToPool;
 
-    private void OnCollisionEnter(Collision collision)
-    {        
-        if (collision.gameObject.TryGetComponent<IObstacle>(out _) && (_collisionEntersCount < 1))
-        {
-            _collisionEntersCount++;
-            SwitchColor();            
-            StartCoroutine(DyeByTimer());
-        }
-    }
+    private void OnEnable()
+    {
+        Platform.OnHit += PlatformHit;
+    }    
 
     private void OnDisable()
     {
+        Platform.OnHit -= PlatformHit;
         _timeToLive = _defaultTimeToLive;
         _collisionEntersCount = 0;
         ResetColor();
     }
+
+    private void PlatformHit()
+    {
+        if (_collisionEntersCount < 1)
+        {
+            _collisionEntersCount++;
+            SwitchColor();
+            StartCoroutine(DyeByTimer());
+        }
+    }    
 
     private void SwitchColor()
     {       
@@ -56,7 +62,7 @@ public class Cube : MonoBehaviour
         _returnToPool = action;
     }
 
-    public void Return()
+    private void Return()
     {        
         _returnToPool(this);
         StopCoroutine(DyeByTimer());
