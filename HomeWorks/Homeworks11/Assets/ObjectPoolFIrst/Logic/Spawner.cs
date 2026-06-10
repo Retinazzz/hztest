@@ -19,6 +19,7 @@ public class Spawner : MonoBehaviour
         {
             Enemy newEnemy = _enemyPool.Get();
             InitEnemy(newEnemy);
+            newEnemy.StartCoroutine(newEnemy.MoveToTarget());
 
             yield return new WaitForSeconds(_spawnInterval);
         }        
@@ -28,12 +29,6 @@ public class Spawner : MonoBehaviour
     {
         enemy.transform.position = _spawnerPos.position;
         enemy.SetTarget(_target);
-        enemy.SetReturner(_enemyPool.Put);
-        enemy.StartCoroutine(enemy.MoveToTarget());
-    }
-
-    public Transform SetStartingPosition()
-    {
-        return _spawnerPos;
-    }
+        enemy.SetReturner(_enemyPool.Put);        
+    }   
 }
