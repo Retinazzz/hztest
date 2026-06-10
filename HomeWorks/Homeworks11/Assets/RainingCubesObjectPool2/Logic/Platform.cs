@@ -1,12 +1,14 @@
-using System;
 using UnityEngine;
 
 public class Platform : MonoBehaviour, IObstacle
 {
-    public static event Action OnHit;
-
     private void OnCollisionEnter(Collision collision)
     {
-        OnHit?.Invoke();
+        Cube cube = collision.gameObject.GetComponent<Cube>();
+
+        if (cube != null)
+        {
+            cube.PlatformHit();
+        }
     }
 }

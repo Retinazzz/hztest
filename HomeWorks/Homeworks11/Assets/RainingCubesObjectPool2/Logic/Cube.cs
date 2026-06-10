@@ -1,41 +1,25 @@
 using System;
 using System.Collections;
 using UnityEngine;
-using Random = UnityEngine.Random;
 
 public class Cube : MonoBehaviour
 {
     [SerializeField] private Renderer _renderer;
     [SerializeField] private float _defaultTimeToLive = 2f;
-    [SerializeField] private float _minAddedSeconds = 0f;
-    [SerializeField] private float _maxAddedSeconds = 3f;
+
+    [Range(0f, 3f)]
+    private float _addedSeconds;
 
     private float _timeToLive = 0f;
-    private int _collisionEntersCount = 0;
+    private bool _isPlatformHitted = false;
 
-    private Action<Cube> _returnToPool;
-
-    private void OnEnable()
-    {
-        Platform.OnHit += PlatformHit;
-    }    
+    private Action<Cube> _returnToPool;      
 
     private void OnDisable()
-    {
-        Platform.OnHit -= PlatformHit;
+    {        
         _timeToLive = _defaultTimeToLive;
-        _collisionEntersCount = 0;
+        _isPlatformHitted = false;
         ResetColor();
-    }
-
-    private void PlatformHit()
-    {
-        if (_collisionEntersCount < 1)
-        {
-            _collisionEntersCount++;
-            SwitchColor();
-            StartCoroutine(DyeByTimer());
-        }
     }    
 
     private void SwitchColor()
@@ -50,7 +34,7 @@ public class Cube : MonoBehaviour
 
     private IEnumerator DyeByTimer()
     {
-        _timeToLive = _defaultTimeToLive + Random.Range(_minAddedSeconds, _maxAddedSeconds);        
+        _timeToLive = _defaultTimeToLive + _addedSeconds;        
 
         yield return new WaitForSeconds(_timeToLive);
 
@@ -66,5 +50,15 @@ public class Cube : MonoBehaviour
     {        
         _returnToPool(this);
         StopCoroutine(DyeByTimer());
-    }    
+    }
+
+    public void PlatformHit()
+    {
+        if (_isPlatformHitted == false)
+        {
+            _isPlatformHitted = true;
+            SwitchColor();
+            StartCoroutine(DyeByTimer());
+        }
+    }
 }

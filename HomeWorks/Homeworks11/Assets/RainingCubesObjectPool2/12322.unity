@@ -262,10 +262,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 299a44b055f8d5d4c9a8480ccd7c1566, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _minRandomRange: -3
-  _maxRandomRange: 3
   _startPoint: {fileID: 166820463}
-  _cube: {fileID: 4676207744898927736, guid: ddb48d1d88957784fa3479651e182d3d, type: 3}
+  _cubePrefab: {fileID: 4676207744898927736, guid: ddb48d1d88957784fa3479651e182d3d, type: 3}
   _poolCapacity: 3
   _poolSize: 10
   _spawnInterval: 1
