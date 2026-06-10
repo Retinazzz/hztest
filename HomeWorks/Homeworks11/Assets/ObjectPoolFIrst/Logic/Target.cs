@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class TargetMove : MonoBehaviour
+public class Target : MonoBehaviour
 {
     [SerializeField] private Transform _targetFirst;
     [SerializeField] private Transform _targetSecond;
