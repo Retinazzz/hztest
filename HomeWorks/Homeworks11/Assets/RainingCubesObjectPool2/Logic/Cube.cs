@@ -5,22 +5,32 @@ using UnityEngine;
 public class Cube : MonoBehaviour
 {
     [SerializeField] private Renderer _renderer;
-    [SerializeField] private float _defaultTimeToLive = 2f;
+    [SerializeField] private float _lifeTimeInSeconds = 2f;
 
     [Range(0f, 3f)]
-    private float _addedSeconds;
+    [SerializeField] private float _addedSeconds;
 
-    private float _timeToLive = 0f;
+    private float _currentLifeTimeInSeconds = 0f;
     private bool _isPlatformHitted = false;
 
     private Action<Cube> _returnToPool;      
 
     private void OnDisable()
     {        
-        _timeToLive = _defaultTimeToLive;
+        _currentLifeTimeInSeconds = _lifeTimeInSeconds;
         _isPlatformHitted = false;
         ResetColor();
-    }    
+    }
+
+    public void PlatformHit()
+    {
+        if (_isPlatformHitted == false)
+        {
+            _isPlatformHitted = true;
+            SwitchColor();
+            StartCoroutine(DyeByTimer());
+        }
+    }
 
     private void SwitchColor()
     {       
@@ -34,9 +44,9 @@ public class Cube : MonoBehaviour
 
     private IEnumerator DyeByTimer()
     {
-        _timeToLive = _defaultTimeToLive + _addedSeconds;        
+        _currentLifeTimeInSeconds = _lifeTimeInSeconds + _addedSeconds;        
 
-        yield return new WaitForSeconds(_timeToLive);
+        yield return new WaitForSeconds(_currentLifeTimeInSeconds);
 
         Return();                
     }
@@ -50,15 +60,5 @@ public class Cube : MonoBehaviour
     {        
         _returnToPool(this);
         StopCoroutine(DyeByTimer());
-    }
-
-    public void PlatformHit()
-    {
-        if (_isPlatformHitted == false)
-        {
-            _isPlatformHitted = true;
-            SwitchColor();
-            StartCoroutine(DyeByTimer());
-        }
-    }
+    }    
 }

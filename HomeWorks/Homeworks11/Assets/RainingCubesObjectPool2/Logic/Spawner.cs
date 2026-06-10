@@ -4,8 +4,8 @@ using UnityEngine.Pool;
 
 public class Spawner : MonoBehaviour
 {
-    private const float MINRANDOMRANGE = -3f;
-    private const float MAXRANDOMRANGE = 3f;
+    private const float MIN_RANDOM_RANGE = -3f;
+    private const float MAX_RANDOM_RANGE = 3f;
 
     [SerializeField] private Transform _startPoint;
     [SerializeField] private Cube _cubePrefab;
@@ -47,7 +47,7 @@ public class Spawner : MonoBehaviour
         {
             Cube cube = _pool.Get();
             cube.SetReturner(_pool.Release);
-            cube.transform.position = _startPoint.position + new Vector3(Random.Range(MINRANDOMRANGE, MAXRANDOMRANGE), 0, 0);
+            cube.transform.position = _startPoint.position + new Vector3(Random.Range(MIN_RANDOM_RANGE, MAX_RANDOM_RANGE), 0, 0);
 
             yield return new WaitForSeconds(_spawnInterval);
         }        

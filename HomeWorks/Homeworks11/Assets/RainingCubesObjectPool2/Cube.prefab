@@ -112,7 +112,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _renderer: {fileID: 3529740513036589295}
-  _timeToLive: 2
+  _lifeTimeInSeconds: 2
+  _addedSeconds: 0
 --- !u!54 &8015651033601270364
 Rigidbody:
   m_ObjectHideFlags: 0
