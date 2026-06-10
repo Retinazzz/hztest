@@ -6,27 +6,26 @@ using UnityEngine;
 [Serializable]
 public class PoolObject
 {
-    private readonly List<Enemy> _objects = new();
+    private readonly Queue<Enemy> _objects = new ();
     [SerializeField] private Enemy _prefab;
 
     public Enemy Get()
-    {
-        var obj = _objects.FirstOrDefault(x => !x.isActiveAndEnabled);
-
-        if (obj == null)
+    {        
+        if (_objects.Count == 0)
         {
-            obj = Create();
+            Enemy obj = Create();
             Put(obj);
         }
         
-        obj.gameObject.SetActive(true);
-        return obj;
+        Enemy gotObj = _objects.Dequeue();
+        gotObj.gameObject.SetActive(true);
+        return gotObj;
     }
 
     public void Put(Enemy obj)
     {        
         obj.gameObject.SetActive(false);
-        _objects.Add(obj);
+        _objects.Enqueue(obj);
     }
 
     private Enemy Create()
