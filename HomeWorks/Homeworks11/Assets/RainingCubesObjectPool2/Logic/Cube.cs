@@ -4,11 +4,10 @@ using UnityEngine;
 
 public class Cube : MonoBehaviour
 {
-    [SerializeField] private Renderer _renderer;
-    [SerializeField] private float _lifeTimeInSeconds = 2f;
+    [SerializeField] private Renderer _renderer;    
 
     [Range(0f, 3f)]
-    [SerializeField] private float _addedSeconds;
+    [SerializeField] private float _lifeTimeInSeconds;
 
     private float _currentLifeTimeInSeconds = 0f;
     private bool _isPlatformHitted = false;
@@ -44,7 +43,7 @@ public class Cube : MonoBehaviour
 
     private IEnumerator DyeByTimer()
     {
-        _currentLifeTimeInSeconds = _lifeTimeInSeconds + _addedSeconds;        
+        _currentLifeTimeInSeconds = _lifeTimeInSeconds;        
 
         yield return new WaitForSeconds(_currentLifeTimeInSeconds);
 
