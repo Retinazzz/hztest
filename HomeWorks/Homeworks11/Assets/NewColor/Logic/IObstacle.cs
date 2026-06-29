@@ -1,5 +1,8 @@
 using UnityEngine;
 
-public interface IObstacle
+namespace Cube2
 {
+    public interface IObstacle
+    {
+    }
 }
