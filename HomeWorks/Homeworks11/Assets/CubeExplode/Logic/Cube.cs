@@ -17,8 +17,9 @@ public class Cube : MonoBehaviour
     {
         if (_roller.Roll() == true)
         {
+            _roller.DecreaseChance();
             _newCubes = _splitter.Split(this);            
             _exploder.Explosion(_newCubes);
-        }   
+        }        
     }    
 }
