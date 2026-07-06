@@ -1,33 +1,24 @@
+using System;
 using UnityEngine;
 
+[Serializable]
 public class Splitter
 {
     private static int _minAmountToSpawn = 2;
-    private static int _maxAmountToSpawn = 6;
-    private static float _radiusExplosion = 100f;
-    private static float _explosionForce = 400f;   
+    private static int _maxAmountToSpawn = 6;    
 
-    public static void Split(Cube cube)
+    public Cube[] Split(Cube cube)
     {
-        int spawnAmount = Random.Range(_minAmountToSpawn, _maxAmountToSpawn);
+        int spawnAmount = UnityEngine.Random.Range(_minAmountToSpawn, _maxAmountToSpawn);
         Cube[] hitCubes = new Cube[spawnAmount];
-        
+        cube.transform.localScale /= 2;
+
         for (int i = 0; i < spawnAmount; i++)
         {
-            Cube newCube = Object.Instantiate(cube);
-            newCube.transform.localScale /= 2;
-            newCube.ChanceToSplit /= 2;
+            Cube newCube = UnityEngine.Object.Instantiate(cube);                        
             hitCubes[i] = newCube;
         }
 
-        foreach (Cube hitted in hitCubes)
-        {
-            Rigidbody hittedBody = hitted.GetComponent<Rigidbody>();
-
-            if (hittedBody != null)
-            {
-                hittedBody.AddExplosionForce(_explosionForce, cube.transform.position, _radiusExplosion);
-            }
-        }
+        return hitCubes;
     }
 }

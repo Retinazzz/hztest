@@ -2,24 +2,23 @@ using UnityEngine;
 
 public class Cube : MonoBehaviour
 {
-    private const int DEFAULT_CHANCE_TO_SPLIT = 100;        
-    
-    private bool _isSplitAllowed = true;
-
-    public int ChanceToSplit = 100;
+    [SerializeField] private Roller _roller;
+    [SerializeField] private Splitter _splitter;
+    [SerializeField] private Exploder _exploder;
+    private Cube[] _newCubes;    
 
     private void OnMouseDown()
     {
-        Roll();
+        TrySplit();        
+        Destroy(gameObject);
     }
 
-    private void Roll()
+    private void TrySplit()
     {
-        if (Random.Range(0, DEFAULT_CHANCE_TO_SPLIT) <= ChanceToSplit)
+        if (_roller.Roll() == true)
         {
-            Splitter.Split(this);
-        }
-
-        Destroy(gameObject);
+            _newCubes = _splitter.Split(this);            
+            _exploder.Explosion(_newCubes);
+        }   
     }    
 }

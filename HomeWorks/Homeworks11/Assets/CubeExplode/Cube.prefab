@@ -127,4 +127,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cb6ee36b30e1a241b11367d56cddce9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ChanceToSplit: 100
+  _roller: {fileID: 0}
+  _exploder:
+    _cube: {fileID: 1647561104626391825}
