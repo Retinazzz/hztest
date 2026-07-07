@@ -4,9 +4,9 @@ public class Platform : MonoBehaviour, IObstacle
 {
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.TryGetComponent(out Cube cube))
+        if (collision.gameObject.TryGetComponent(out OldPlayerCube cube))
         {
-            cube.PlatformHit();
+            //cube.PlatformHit();
         }        
     }
 }

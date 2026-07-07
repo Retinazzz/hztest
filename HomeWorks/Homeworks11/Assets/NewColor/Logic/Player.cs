@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Player : MonoBehaviour
+public class OldPlayerCube : MonoBehaviour
 {
     private const KeyCode MOVE_RIGHT_KEY = KeyCode.RightArrow;
     private const KeyCode MOVE_LEFT_KEY = KeyCode.LeftArrow;
