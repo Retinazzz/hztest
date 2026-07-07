@@ -5,11 +5,9 @@ using UnityEngine;
 public class Exploder
 {
     private static float _radiusExplosion = 100f;
-    private static float _explosionForce = 400f;
+    private static float _explosionForce = 400f;    
 
-    [SerializeField] private Cube _cube;
-
-    public void Explosion(Cube[] hitCubes)
+    public void Explosion(Cube[] hitCubes, Cube cube)
     {
         foreach (Cube hitted in hitCubes)
         {
@@ -17,7 +15,7 @@ public class Exploder
 
             if (hittedBody != null)
             {
-                hittedBody.AddExplosionForce(_explosionForce, _cube.transform.position, _radiusExplosion);
+                hittedBody.AddExplosionForce(_explosionForce, cube.transform.position, _radiusExplosion);
             }
         }
     }

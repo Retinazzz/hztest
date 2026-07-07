@@ -4,8 +4,7 @@ public class Cube : MonoBehaviour
 {
     [SerializeField] private Roller _roller;
     [SerializeField] private Splitter _splitter;
-    [SerializeField] private Exploder _exploder;
-    private Cube[] _newCubes;    
+    [SerializeField] private Exploder _exploder;        
 
     private void OnMouseDown()
     {
@@ -18,8 +17,8 @@ public class Cube : MonoBehaviour
         if (_roller.Roll() == true)
         {
             _roller.DecreaseChance();
-            _newCubes = _splitter.Split(this);            
-            _exploder.Explosion(_newCubes);
+            Cube[] newCubes = _splitter.Split(this);            
+            _exploder.Explosion(newCubes, this);
         }        
     }    
 }
