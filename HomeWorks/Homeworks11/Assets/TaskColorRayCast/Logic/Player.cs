@@ -3,10 +3,9 @@ using UnityEngine;
 public class Player : MonoBehaviour
 {
     [SerializeField] private Renderer _renderer;
-    [SerializeField] private float _moveSpeed = 5f;
-    [SerializeField] private float _rotateSpeed = 1f;        
-    private Color _defaultColor = Color.cyan;
-    private Color _changedColor = Color.black;
+    [SerializeField] private float _moveSpeed = 5f;    
+    
+    private Color _defaultColor = Color.cyan;    
     private int _rayLength = 20;
     private IRaycastHittable _cachedTarget = null;
 
@@ -17,13 +16,8 @@ public class Player : MonoBehaviour
 
     private void Update()
     {       
-        float horizontalInput = Input.GetAxis("Horizontal");
-        
-        if (horizontalInput != 0)
-        {
-            Vector3 move = transform.position * _moveSpeed * Time.deltaTime;
-            transform.Translate(move);
-        }
+        float horizontalInput = Input.GetAxisRaw("Horizontal");
+        transform.position += Vector3.right * horizontalInput * _moveSpeed * Time.deltaTime;
 
         if (horizontalInput > 0)
         {
@@ -37,38 +31,23 @@ public class Player : MonoBehaviour
         CastRay();
     }
 
-    public void ChangeColor()
-    {
-        _renderer.material.color = _changedColor;
-    }
-
-    public void ReturnColor()
-    {
-        _renderer.material.color = _defaultColor;
-    }
-
     private void CastRay()
     {
         Ray ray = new Ray(transform.position, transform.forward);
-        RaycastHit hit;
 
-        if (Physics.Raycast(ray, out hit))
+        IRaycastHittable newTarget = null;
+
+        if (Physics.Raycast(ray, out RaycastHit hit, _rayLength))
+            hit.collider.TryGetComponent(out newTarget);
+
+        if (_cachedTarget != newTarget)
         {
-            if (hit.collider.TryGetComponent(out IRaycastHittable newSelected))
-            {
-                if (_cachedTarget != newSelected)
-                {
-                    if (_cachedTarget != null)
-                    {
-                        _cachedTarget.OnRaycastOut();
-                    }
-
-                    _cachedTarget = newSelected;
-                    _cachedTarget.OnRaycastIn();
-                }
-            }
+            _cachedTarget?.OnRaycastOut();
+            _cachedTarget = newTarget;
+            _cachedTarget?.OnRaycastIn();
         }
 
         Debug.DrawRay(ray.origin, ray.direction * _rayLength, Color.yellow);
-    }    
+    }
+
 }

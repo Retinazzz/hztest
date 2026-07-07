@@ -1,10 +1,6 @@
 public interface IRaycastHittable
 {
-    public void OnRaycastIn()
-    {
-    }
+    public void OnRaycastIn();
 
-    public void OnRaycastOut()
-    {
-    }
+    public void OnRaycastOut();    
 }

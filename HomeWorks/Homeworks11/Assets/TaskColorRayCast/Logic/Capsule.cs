@@ -2,15 +2,17 @@ using UnityEngine;
 
 public class Capsule : MonoBehaviour, IRaycastHittable
 {
-    [SerializeField] private Player _player;
+    [SerializeField] private Renderer _playerRenderer;
+    
+    private Color _defaultPlayerColor = Color.cyan;
 
     public void OnRaycastIn()
     {
-        _player.ChangeColor();
+        _playerRenderer.material.color = Random.ColorHSV();
     }
 
     public void OnRaycastOut()
     {
-        _player.ReturnColor();
+        _playerRenderer.material.color = _defaultPlayerColor;
     }    
 }
