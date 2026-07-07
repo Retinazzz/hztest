@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-public class Spawner : MonoBehaviour
+public class OldSpawner : MonoBehaviour
 {
     [SerializeField] private Transform _target;    
     [SerializeField] private float _spawnInterval = 3f;

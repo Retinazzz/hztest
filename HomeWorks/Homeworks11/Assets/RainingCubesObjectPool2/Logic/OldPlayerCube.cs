@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-public class Cube : MonoBehaviour
+public class Cube1212 : MonoBehaviour
 {
     [SerializeField] private Renderer _renderer;    
 
@@ -12,7 +12,7 @@ public class Cube : MonoBehaviour
     private float _currentLifeTimeInSeconds = 0f;
     private bool _isPlatformHitted = false;
 
-    private Action<Cube> _returnToPool;      
+    private Action<OldPlayerCube> _returnToPool;      
 
     private void OnDisable()
     {        
@@ -50,14 +50,14 @@ public class Cube : MonoBehaviour
         Return();                
     }
 
-    public void SetReturner(Action<Cube> action)
+    public void SetReturner(Action<OldPlayerCube> action)
     {
         _returnToPool = action;
     }
 
     private void Return()
     {        
-        _returnToPool(this);
+        //_returnToPool();
         StopCoroutine(DyeByTimer());
     }    
 }

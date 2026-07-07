@@ -2,22 +2,22 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Pool;
 
-public class Spawner : MonoBehaviour
+public class OldSpawner1212 : MonoBehaviour
 {
     private const float MIN_RANDOM_RANGE = -3f;
     private const float MAX_RANDOM_RANGE = 3f;
 
     [SerializeField] private Transform _startPoint;
-    [SerializeField] private Cube _cubePrefab;
+    [SerializeField] private OldPlayerCube _cubePrefab;
     [SerializeField] private int _poolCapacity = 3;
     [SerializeField] private int _poolSize = 10;
-    [SerializeField] private float _spawnInterval = 0.5f;
+    [SerializeField] private float _oldSpawnInterval = 0.5f;
 
-    private ObjectPool<Cube> _pool;
+    private ObjectPool<OldPlayerCube> _pool;
 
     private void Awake()
     {
-        _pool = new ObjectPool<Cube>(
+        _pool = new ObjectPool<OldPlayerCube>(
         createFunc: () => Instantiate(_cubePrefab),
         actionOnGet: (obj) => ActionOnGet(obj),
         actionOnRelease: (obj) => ActionOnRelease(obj),
@@ -28,28 +28,28 @@ public class Spawner : MonoBehaviour
 
     private void Start()
     {
-        StartCoroutine(Spawn());
+        StartCoroutine(OldSpawn());
     }
 
-    private void ActionOnGet(Cube cube)
+    private void ActionOnGet(OldPlayerCube cube)
     {        
         cube.gameObject.SetActive(true);
     }
 
-    private void ActionOnRelease(Cube cube)
+    private void ActionOnRelease(OldPlayerCube cube)
     {
         cube.gameObject.SetActive(false);
     }
 
-    private IEnumerator Spawn()
+    private IEnumerator OldSpawn()
     {
         while (true)
         {
-            Cube cube = _pool.Get();
-            cube.SetReturner(_pool.Release);
+            OldPlayerCube cube = _pool.Get();
+            //cube.SetReturner(_pool.Release);
             cube.transform.position = _startPoint.position + new Vector3(Random.Range(MIN_RANDOM_RANGE, MAX_RANDOM_RANGE), 0, 0);
 
-            yield return new WaitForSeconds(_spawnInterval);
+            yield return new WaitForSeconds(_oldSpawnInterval);
         }        
     }
 }
