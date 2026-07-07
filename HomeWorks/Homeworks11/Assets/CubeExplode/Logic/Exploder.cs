@@ -4,8 +4,8 @@ using UnityEngine;
 [Serializable]
 public class Exploder
 {
-    private static float _radiusExplosion = 100f;
-    private static float _explosionForce = 400f;    
+    private float _radiusExplosion = 100f;
+    private float _explosionForce = 400f;    
 
     public void Explosion(Cube[] hitCubes, Cube cube)
     {
