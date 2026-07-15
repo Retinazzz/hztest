@@ -4,18 +4,16 @@ using UnityEngine;
 [Serializable]
 public class Exploder
 {
-    private float _radiusExplosion = 100f;
-    private float _explosionForce = 400f;    
+    private float _radiusExplosion = 200f;
+    private float _explosionForce = 700f;    
 
     public void Explosion(Cube[] hitCubes, Cube cube)
     {
         foreach (Cube hitted in hitCubes)
         {
-            Rigidbody hittedBody = hitted.GetComponent<Rigidbody>();
-
-            if (hittedBody != null)
+            if (hitted.Rb != null)
             {
-                hittedBody.AddExplosionForce(_explosionForce, cube.transform.position, _radiusExplosion);
+                hitted.Rb.AddExplosionForce(_explosionForce, cube.transform.position, _radiusExplosion);
             }
         }
     }

@@ -4,8 +4,15 @@ public class Cube : MonoBehaviour
 {
     [SerializeField] private Roller _roller;
     [SerializeField] private Splitter _splitter;
-    [SerializeField] private Exploder _exploder;        
+    [SerializeField] private Exploder _exploder;
 
+    public Rigidbody Rb { get; private set; }
+
+    private void Awake()
+    {
+        Rb = GetComponent<Rigidbody>();
+    }
+    
     private void OnMouseDown()
     {
         TrySplit();        
